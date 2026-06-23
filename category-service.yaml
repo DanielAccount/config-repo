@@ -1,0 +1,4 @@
+server:
+  port: 8081
+
+message: "Welcome to Category Service Configuration!"
