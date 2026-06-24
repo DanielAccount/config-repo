@@ -6,13 +6,11 @@ spring:
     name: category-service
   config:
     import: "optional:configserver:http://localhost:8888"
-
   datasource:
     url: jdbc:postgresql://localhost:5432/category
     username: postgres
     password: postgre
     driver-class-name: org.postgresql.Driver
-
   jpa:
     hibernate:
       ddl-auto: update
@@ -20,6 +18,12 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# ADD THIS BLOCK HERE Explicitly
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8888/eureka/
 
 springdoc:
   swagger-ui:

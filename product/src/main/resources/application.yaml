@@ -19,6 +19,12 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
+# ADD THIS BLOCK HERE Explicitly
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8888/eureka/
+
 springdoc:
   swagger-ui:
     path: /swagger-ui.html

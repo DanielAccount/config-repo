@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        # Route for Category Service
+        - id: category-service
+          uri: lb://category-service
+          predicates:
+            - Path=/api/category/**
+
+        # Route for Product Service
+        - id: product-service
+          uri: lb://product
+          predicates:
+            - Path=/api/products/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8888/eureka/
